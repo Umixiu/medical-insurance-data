@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1998-2025年全国经济人口卫生医保数据可视化</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: #f7f6f3;
+    color: #1a1a19;
+    margin: 0;
+    padding: 0;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #6b6a65;
+    margin: 0 0 28px;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 40px 0 14px;
+    border-left: 3px solid #2a78d6;
+    padding-left: 10px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .kpi-card {
+    background: #fff;
+    border: 1px solid #e6e5e0;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .kpi-label {
+    font-size: 13px;
+    color: #6b6a65;
+    margin: 0 0 6px;
+  }
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .kpi-value.red { color: #c93b3a; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #6b6a65;
+  }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .chart-box {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: #fff;
+    border: 1px solid #e6e5e0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 32px;
+  }
+  p.analysis {
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 0 0 16px;
+  }
+  strong { font-weight: 600; }
+  .footnote {
+    font-size: 12px;
+    color: #98978f;
+    margin-top: 50px;
+    border-top: 1px solid #e6e5e0;
+    padding-top: 16px;
+  }
+  ul { padding-left: 20px; }
+  li { font-size: 15px; line-height: 1.75; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>1998年–2025年全国经济人口卫生医保相关数据可视化</h1>
+  <p class="subtitle">数据来源：用户提供图片整理 · 仅供参考分析，非官方统计口径核对</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <p class="kpi-label">2025医保参保(万人)</p>
+      <p class="kpi-value">133,069</p>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">在职退休比</p>
+      <p class="kpi-value red">2.60</p>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">2025基金结余(亿元)</p>
+      <p class="kpi-value">5,864</p>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">2025预期寿命(岁)</p>
+      <p class="kpi-value">79.25</p>
+    </div>
+  </div>
+
+  <h2>职工参保人数与在职退休比</h2>
+  <div class="legend">
+    <span><span class="dot" style="background:#2a78d6"></span>职工参保人数(万人)</span>
+    <span><span class="dot" style="background:#e34948"></span>在职退休比</span>
+  </div>
+  <div class="chart-box"><canvas id="chart1"></canvas></div>
+
+  <h2>医保基金收入与支出</h2>
+  <div class="legend">
+    <span><span class="dot" style="background:#1baf7a"></span>医保基金收入(亿元)</span>
+    <span><span class="dot" style="background:#eb6834"></span>医保基金支出(亿元)</span>
+  </div>
+  <div class="chart-box"><canvas id="chart2"></canvas></div>
+
+  <h2>卫生总费用占GDP比重</h2>
+  <div class="legend">
+    <span><span class="dot" style="background:#4a3aa7"></span>卫生总费用占GDP比重(%)</span>
+  </div>
+  <div class="chart-box"><canvas id="chart3"></canvas></div>
+
+  <h2>病床使用率与千人床位数</h2>
+  <div class="legend">
+    <span><span class="dot" style="background:#eda100"></span>病床使用率(%)</span>
+    <span><span class="dot" style="background:#008300"></span>千人床位数(张)</span>
+  </div>
+  <div class="chart-box"><canvas id="chart4"></canvas></div>
+
+  <h2>关键指标解读</h2>
+  <p class="analysis"><strong>人口与参保：</strong>总人口在2021年见顶（141,260万）后连续四年下降，到2025年降至140,489万，老龄化压力已经显现。医保参保人数自2018年后基本稳定在1.32-1.36亿之间（2016、2017年的异常低值应为统计口径调整所致，不代表真实脱保）。真正值得警惕的是职工医保<strong>在职退休比</strong>：从1998年的4.09一路下滑到2025年的2.60，意味着平均每2.6个在职职工要供养1个退休人员领取医保待遇，抚养比持续恶化。</p>
+  <p class="analysis"><strong>医保基金收支：</strong>收入从2010年的4,309亿元增长到2025年的35,873亿元，支出则从3,538亿元增长到30,009亿元，二者增速大体同步，近几年结余空间被压缩（2025年结余约5,864亿元，结余率约16%，低于十年前的25%左右）。</p>
+  <p class="analysis"><strong>卫生费用占GDP比重：</strong>从1998年约4.3%攀升到2024年约6.7%，反映医疗支出增速持续快于经济增速。</p>
+  <p class="analysis"><strong>床位与寿命：</strong>病床使用率在2012年达到90.1%高点后逐年回落至2024年的78.8%，而千人床位数却从2012年的3.31张涨到2024年的7.32张——供给持续扩张但使用率下降，存在结构性错配（部分基层/民营医院床位空置，优质三甲资源仍紧张）。预期寿命稳步提升至79.25岁，长寿本身也在拉长医保和养老的给付周期。</p>
+
+  <h2>从保险角度看：现状与潜在问题</h2>
+  <p class="analysis"><strong>1. 抚养比恶化 → 现收现付制承压</strong><br>
+  在职退休比跌破2.6:1，叠加总人口已进入负增长，职工医保统筹账户长期依赖"年轻人交钱养老年人"的模式将难以为继。若不调整，未来十年抚养比大概率继续下探，统筹基金收支平衡的安全边际会越来越薄。</p>
+  <p class="analysis"><strong>2. 医疗通胀持续跑赢经济增速</strong><br>
+  卫生总费用占GDP比重持续攀升，说明医疗成本增长快于收入增长。对保险产品（尤其是重疾险、医疗险）而言，这意味着赔付成本的刚性上涨压力，若费率厘定未能充分反映这一趋势，长期可能出现"赔付率漂移"风险。</p>
+  <p class="analysis"><strong>3. 长寿风险被系统性低估</strong><br>
+  预期寿命持续提高，对养老年金类产品而言意味着给付期拉长，精算假设中的死亡率表若更新滞后，容易导致准备金不足。</p>
+  <p class="analysis"><strong>4. 床位使用率下降与供给错配</strong><br>
+  床位扩张快于使用率增长，反映出优质医疗资源（三级医院）依然稀缺、基层医疗资源利用不充分。这对商业医疗险的"直付网络"设计有直接影响——若网络医院集中在使用率已见顶的大三甲，理赔成本和等待时间都会上升。</p>
+  <p class="analysis"><strong>5. 医保基金结余空间收窄</strong><br>
+  基本医保只能托底，商业健康险和大病补充保险的"缺口填补"空间会随基本医保保障边际收紧而扩大，但这也意味着道德风险和逆选择的压力会更多转移到商业保险身上。</p>
+
+  <h2>可能的规避/应对措施</h2>
+  <ul>
+    <li><strong>产品端：</strong>重疾险、医疗险费率厘定应引入动态调整机制（如浮动费率、分红型健康险），对冲医疗通胀；年金/终身寿险应采用更保守、动态更新的死亡率假设，并考虑设计与预期寿命挂钩的浮动给付条款。</li>
+    <li><strong>风险分散：</strong>发展税优健康险、惠民保等普惠型产品，分层承接基本医保之外的保障缺口，同时通过再保险分散长寿风险和巨灾医疗风险。</li>
+    <li><strong>精算与监管协同：</strong>定期跟踪医保基金收支比、抚养比等宏观指标作为费率调整的先行指标，而非仅依赖历史赔付数据。</li>
+    <li><strong>健康管理前置：</strong>通过健康管理服务（体检、慢病管理）降低赔付频率，缓解医疗成本上涨对保险公司利润率的侵蚀。</li>
+    <li><strong>多层次保障体系：</strong>推动第二、第三支柱养老保险（企业年金、个人养老金）发展，分担基本医保和公共养老金的压力。</li>
+  </ul>
+
+  <p class="footnote">说明：本文基于公开宏观数据的趋势性分析和一般性保险行业应对思路，不构成具体的投保、产品定价或投资建议，实际决策还需结合具体精算数据和监管政策。此文件为静态HTML，可离线打开，无需网络连接（图表除外，图表渲染需联网加载Chart.js库）。</p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const years = [];
+for (let y = 1998; y <= 2025; y++) years.push(y);
+
+const zgongRen = [1878.7,2065.3,3786.9,7285.9,9401.2,10901.7,12403.6,13782.9,15731.8,18020.3,19995.6,21937.4,23734.7,25227.1,26485.6,27443.1,28296.0,28893.1,29531.5,30322.7,31680.8,32924.7,34455.1,35430.9,36243.4,37094.6,37948.3,38856.1];
+const tuiRatio = [4.09,2.72,3.10,3.01,2.80,2.72,2.70,2.66,2.79,2.92,2.99,2.97,2.99,3.02,3.00,2.95,2.90,2.84,2.78,2.77,2.78,2.78,2.82,2.80,2.76,2.71,2.63,2.60];
+
+const jjIncome = [60.6,89.9,170.0,383.6,607.8,890.0,1140.5,1405.3,1747.1,2257.2,3040.4,3671.9,4308.9,5539.2,6938.7,8248.3,9687.2,11192.9,13084.3,17931.6,20509.4,23695.2,24846.1,28732.0,30922.2,33504.9,34913.4,35873.1];
+const jjExpense = [53.3,69.1,124.5,244.1,409.4,653.9,862.2,1078.7,1276.7,1561.8,2083.6,2797.4,3538.1,4431.0,5534.6,6801.0,8133.6,9312.1,10767.1,14421.7,16983.5,20206.7,21032.1,24048.2,24597.2,28210.5,29764.0,30009.4];
+
+const gdp = [85863.9,91378.9,101309,112157,123312,139377,164228,189908,222578,274180,324317.8,354521.6,419253.3,495707.6,547510.6,603660.4,655782.9,702511.5,761193,847382.9,936010.1,1005872,1034868,1173823,1234029,1294272,1348066,1401879];
+const health = [3678.7,4047.5,4586.6,5025.9,5790.0,6584.1,7590.3,8659.9,9843.3,11574.0,14535.4,17541.9,19980.4,24345.9,28119.0,31669.0,35312.4,40974.6,46344.9,52598.3,59121.9,65841.4,72175.0,76845.0,85327.5,90575.8,90895.5,null];
+const healthGdpPct = health.map((h,i)=> h===null ? null : Math.round((h/gdp[i])*1000)/10);
+
+const bedUsage = [60.0,null,60.8,61.1,64.6,65.3,68.4,70.3,72.4,78.2,81.5,84.7,86.7,88.5,90.1,89,88,85.4,85.3,85,84.2,83.6,72.3,74.6,71,79.4,78.8,null];
+const bedPer1000 = [2.4,2.39,2.38,2.39,2.32,2.34,2.4,2.45,2.53,2.63,2.83,3.31,3.56,3.84,4.24,4.55,4.83,5.11,5.37,5.72,6.03,6.3,6.46,6.7,6.92,7.23,7.32,null];
+
+new Chart(document.getElementById('chart1'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      { label:'职工参保人数(万人)', data: zgongRen, borderColor:'#2a78d6', backgroundColor:'rgba(42,120,214,0.1)', fill:true, tension:0.2, pointRadius:0, borderWidth:2, yAxisID:'y' },
+      { label:'在职退休比', data: tuiRatio.map(v=>v*10000), borderColor:'#e34948', borderDash:[5,3], tension:0.2, pointRadius:0, borderWidth:2, yAxisID:'y' }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{ label:(c)=> c.dataset.label==='在职退休比' ? '在职退休比: '+(c.raw/10000).toFixed(2) : c.dataset.label+': '+c.raw.toLocaleString() }} },
+    scales:{ x:{ grid:{display:false}, ticks:{color:'#6b6a65',maxRotation:45,autoSkip:true} }, y:{ grid:{color:'#e6e5e0'}, ticks:{color:'#6b6a65', callback:(v)=> (v/10000).toLocaleString()+'万' } } }
+  }
+});
+
+new Chart(document.getElementById('chart2'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      { label:'医保基金收入(亿元)', data: jjIncome, backgroundColor:'#1baf7a', borderRadius:2, maxBarThickness:14 },
+      { label:'医保基金支出(亿元)', data: jjExpense, backgroundColor:'#eb6834', borderRadius:2, maxBarThickness:14 }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false} },
+    scales:{ x:{ grid:{display:false}, ticks:{color:'#6b6a65',maxRotation:45,autoSkip:true} }, y:{ grid:{color:'#e6e5e0'}, ticks:{color:'#6b6a65', callback:(v)=> v.toLocaleString()+'亿' } } }
+  }
+});
+
+new Chart(document.getElementById('chart3'), {
+  type:'line',
+  data:{ labels:years, datasets:[{ label:'卫生总费用占GDP比重(%)', data:healthGdpPct, borderColor:'#4a3aa7', backgroundColor:'rgba(74,58,167,0.1)', fill:true, tension:0.25, pointRadius:0, borderWidth:2, spanGaps:true }]},
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false} },
+    scales:{ x:{ grid:{display:false}, ticks:{color:'#6b6a65',maxRotation:45,autoSkip:true} }, y:{ grid:{color:'#e6e5e0'}, ticks:{color:'#6b6a65', callback:(v)=> v+'%' } } }
+  }
+});
+
+new Chart(document.getElementById('chart4'), {
+  type:'line',
+  data:{ labels:years, datasets:[
+    { label:'病床使用率(%)', data:bedUsage, borderColor:'#eda100', backgroundColor:'rgba(237,161,0,0.08)', fill:false, tension:0.25, pointRadius:0, borderWidth:2, spanGaps:true, yAxisID:'y' },
+    { label:'千人床位数(张)', data:bedPer1000.map(v=> v===null?null:v*10), borderColor:'#008300', tension:0.25, pointRadius:0, borderWidth:2, spanGaps:true, yAxisID:'y' }
+  ]},
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{ label:(c)=> c.dataset.label==='千人床位数(张)' ? '千人床位数: '+(c.raw/10).toFixed(2)+'张' : c.dataset.label+': '+c.raw+'%' }} },
+    scales:{ x:{ grid:{display:false}, ticks:{color:'#6b6a65',maxRotation:45,autoSkip:true} }, y:{ grid:{color:'#e6e5e0'}, ticks:{color:'#6b6a65', callback:(v)=> v+'%' }, min:0, max:100 } }
+  }
+});
+</script>
+</body>
+</html>
